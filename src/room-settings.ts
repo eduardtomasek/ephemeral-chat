@@ -57,92 +57,6 @@ export function normalizeRoomSettings(
   return normalized;
 }
 
-export function parseRoomSettingsFromUrl(
-  url: URL | null,
-  config: RoomSettingsConfig,
-): {
-  settings: RoomSettings | null;
-  invalid: boolean;
-} {
-  const settings = createDefaultRoomSettings(config);
-
-  const maxPeople = readOptionalInt(
-    url,
-    "maxPeople",
-    1,
-    config.maxClientsPerRoom,
-  );
-  if (maxPeople === INVALID) {
-    return { settings: null, invalid: true };
-  }
-  if (maxPeople !== undefined) {
-    settings.maxPeople = maxPeople;
-  }
-
-  const allowBacklog = readOptionalBoolean(url, "allowBacklog");
-  if (allowBacklog === INVALID) {
-    return { settings: null, invalid: true };
-  }
-  if (allowBacklog !== undefined) {
-    settings.allowBacklog = allowBacklog;
-  }
-
-  const maxBacklogMessages = readOptionalInt(
-    url,
-    "maxBacklogMessages",
-    1,
-    config.maxBacklogMessages,
-  );
-  if (maxBacklogMessages === INVALID) {
-    return { settings: null, invalid: true };
-  }
-  if (maxBacklogMessages !== undefined) {
-    settings.maxBacklogMessages = maxBacklogMessages;
-  }
-
-  const lockRoomAfterSecondJoin = readOptionalBoolean(
-    url,
-    "lockRoomAfterSecondJoin",
-  );
-  if (lockRoomAfterSecondJoin === INVALID) {
-    return { settings: null, invalid: true };
-  }
-  if (lockRoomAfterSecondJoin !== undefined) {
-    settings.lockRoomAfterSecondJoin = lockRoomAfterSecondJoin;
-  }
-
-  const messageSelfDestructMs = readOptionalInt(
-    url,
-    "messageSelfDestructMs",
-    1,
-    config.maxMessageSelfDestructMs,
-  );
-  if (messageSelfDestructMs === INVALID) {
-    return { settings: null, invalid: true };
-  }
-  if (messageSelfDestructMs !== undefined) {
-    settings.messageSelfDestructMs = messageSelfDestructMs;
-  }
-
-  const roomSelfDestructMs = readOptionalInt(
-    url,
-    "roomSelfDestructMs",
-    1,
-    config.maxRoomSelfDestructMs,
-  );
-  if (roomSelfDestructMs === INVALID) {
-    return { settings: null, invalid: true };
-  }
-  if (roomSelfDestructMs !== undefined) {
-    settings.roomSelfDestructMs = roomSelfDestructMs;
-  }
-
-  return {
-    settings: normalizeRoomSettings(settings, config),
-    invalid: false,
-  };
-}
-
 export function parseRoomSettingsFromPayload(
   value: unknown,
   config: RoomSettingsConfig,
@@ -231,42 +145,6 @@ export function parseRoomSettingsFromPayload(
     settings: normalizeRoomSettings(settings, config),
     invalid: false,
   };
-}
-
-function readOptionalInt(
-  url: URL | null,
-  name: string,
-  min: number,
-  max: number,
-) {
-  const raw = url?.searchParams.get(name)?.trim() ?? "";
-  if (!raw) {
-    return undefined;
-  }
-
-  if (!/^\d+$/.test(raw)) {
-    return INVALID;
-  }
-
-  const parsed = Number.parseInt(raw, 10);
-  if (parsed < min || parsed > max) {
-    return INVALID;
-  }
-
-  return parsed;
-}
-
-function readOptionalBoolean(url: URL | null, name: string) {
-  const raw = url?.searchParams.get(name)?.trim() ?? "";
-  if (!raw) {
-    return undefined;
-  }
-
-  if (raw !== "true" && raw !== "false") {
-    return INVALID;
-  }
-
-  return raw === "true";
 }
 
 function readOptionalPayloadInt(

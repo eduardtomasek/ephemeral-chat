@@ -133,18 +133,11 @@ test("serves expanded room settings UI and parses numeric room policy inputs", a
     assert.throws(() => parseOptionalDurationMs("0", 10_000, "Room self-destruct"), /between 1 and 10000/i);
     assert.throws(() => parseOptionalDurationMs("10001", 10_000, "Room self-destruct"), /between 1 and 10000/i);
     assert.equal(
-      buildRoomWebSocketUrl(new URL("https://chat.example/app"), "abc123", null),
+      buildRoomWebSocketUrl(new URL("https://chat.example/app")),
       "wss://chat.example/ws",
     );
     assert.equal(
-      buildRoomWebSocketUrl(new URL("http://chat.example/app"), "abc123", {
-        allowBacklog: true,
-        lockRoomAfterSecondJoin: true,
-        maxBacklogMessages: 5,
-        maxPeople: 2,
-        messageSelfDestructMs: 1000,
-        roomSelfDestructMs: 2000,
-      }),
+      buildRoomWebSocketUrl(new URL("http://chat.example/app")),
       "ws://chat.example/ws",
     );
     assert.equal(formatRoomSettingsSummary(null), "");

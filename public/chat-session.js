@@ -83,7 +83,7 @@ export function parseOptionalDurationMs(value, maxAllowed, label) {
   return parsed;
 }
 
-export function buildRoomWebSocketUrl(locationLike, roomId, roomSettings) {
+export function buildRoomWebSocketUrl(locationLike) {
   const protocol = locationLike.protocol === 'https:' ? 'wss:' : 'ws:';
   return new URL(`${protocol}//${locationLike.host}/ws`).toString();
 }
