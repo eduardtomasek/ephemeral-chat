@@ -1,7 +1,7 @@
 # Ephemeral Chat
 
 <p align="center">
-  <img alt="License" src="https://img.shields.io/badge/license-Educational-blue.svg">
+  <img alt="License" src="https://img.shields.io/badge/license-GPL--3.0-blue.svg">
   <img alt="Open Source" src="https://img.shields.io/badge/Open%20Source-%E2%9D%A4-success.svg">
   <img alt="Node.js" src="https://img.shields.io/badge/Node.js-24%2B-339933?logo=node.js&logoColor=white">
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white">
@@ -14,7 +14,7 @@
   <img alt="Caddy" src="https://img.shields.io/badge/Reverse%20Proxy-Caddy-1F88C0?logo=caddy&logoColor=white">
   <img alt="PM2" src="https://img.shields.io/badge/Process%20Manager-PM2-2B037A?logo=pm2&logoColor=white">
   <img alt="PRs Welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg">
-</p>ß
+</p>
 
 Ephemeral Chat is a small end-to-end encrypted web chat for short-lived conversations. It runs as a single Node.js process, keeps room state only in memory, and never stores plaintext messages or shared keys on the server.
 
